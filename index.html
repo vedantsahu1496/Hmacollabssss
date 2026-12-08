@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevUp — Reviewer & Reimbursement Portal</title>
+  <style>
+    :root {
+      --bg-app: #0d0e10;
+      --bg-surface: #15171a;
+      --bg-surface-2: #1b1e23;
+      --bg-input: #121417;
+      --border: #272b32;
+      --border-soft: #1f2228;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-ink: #111315;
+      --teal-bg: #102a27;
+      --teal-border: #174943;
+      --teal-text: #34d399;
+      --teal-grad-1: #0b4f4a;
+      --teal-grad-2: #0f766e;
+      --danger: #dc2626;
+      --danger-hover: #ef4444;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-app);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 45%),
+        var(--bg-app);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #fff;
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .login-card h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .input::placeholder, textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: #3a404a;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .demo-box {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .demo-box strong {
+      color: var(--text);
+    }
+
+    /* App Layout */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(13, 14, 16, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb .home-link {
+      color: var(--text-muted);
+    }
+
+    .breadcrumb .sep {
+      color: var(--text-dim);
+    }
+
+    .breadcrumb .current {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .notif-popover {
+      position: absolute;
+      top: 44px;
+      right: 0;
+      width: 240px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 50;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 45;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 265px;
+      max-width: 82vw;
+      background: #121417;
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-surface);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .hero-card h2 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .reimb-card {
+      background: linear-gradient(135deg, var(--teal-grad-1), var(--teal-grad-2));
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .reimb-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 8px;
+    }
+
+    .reimb-amount {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .reimb-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-icon {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-list-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-box-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .section-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .link-accent {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Campaign Card */
+    .camp-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .camp-media {
+      position: relative;
+      background: #1d2026;
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .camp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-top-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--teal-bg);
+      color: var(--teal-text);
+      border: 1px solid var(--teal-border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .camp-body {
+      padding: 14px;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-mini-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #fff;
+      color: #111;
+      font-weight: 800;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .camp-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .camp-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .camp-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tag-rating {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tag-live {
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    .camp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slots-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th {
+      text-align: left;
+      color: var(--text-dim);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .empty-cell {
+      text-align: center;
+      padding: 24px 10px !important;
+      color: var(--text-dim);
+    }
+
+    /* Brand Grid */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .brand-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tile:hover {
+      border-color: var(--accent);
+    }
+
+    .brand-tile-logo {
+      width: 78px;
+      height: 54px;
+      border-radius: 10px;
+      background: #fff;
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px;
+    }
+
+    .brand-tile-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-count-pill {
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Timeline Steps */
+    .step-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Profile Card */
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .status-active {
+      color: var(--teal-text);
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 12px;
+      padding-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">
+        <div class="brand-icon">^</div>
+        <div class="brand-title">RevUp</div>
+        <span class="brand-pill">Reviewer</span>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to browse campaigns, submit orders, and track reimbursements.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" class="input" type="email" value="vedantsahu037@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" class="input" type="password" value="revup123" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Portal</button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo Access:</strong> vedantsahu037@gmail.com / revup123<br />
+        Data browser ke <code>localStorage</code> mein save hota hai.
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuBtn" class="icon-btn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">
+          <button id="homeCrumb" class="home-link">Home</button>
+          <span class="sep">/</span>
+          <span id="crumbCurrent" class="current">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="notifBtn" class="icon-btn" aria-label="Notifications">🔔</button>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">↪ Logout</button>
+
+        <div id="notifPopover" class="notif-popover hidden">
+          No notifications yet
+        </div>
+      </div>
+    </header>
+
+    <!-- SIDE DRAWER -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+    <aside id="sideDrawer" class="drawer hidden">
+      <div class="drawer-brand">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="brand-icon" style="width:28px;height:28px;font-size:14px;">^</div>
+          <strong>RevUp</strong>
+          <span class="brand-pill">Reviewer</span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+      <button class="nav-item active" data-route="dashboard">🏠 Dashboard</button>
+      <button class="nav-item" data-route="campaigns">📢 Campaigns</button>
+      <button class="nav-item" data-route="orders">⭐ My Orders</button>
+      <button class="nav-item" data-route="profiles">👥 Profiles</button>
+      <button class="nav-item" data-route="queries">❓ Queries</button>
+      <button class="nav-item" data-route="profile">👤 My Profile</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="container"></main>
+    <div class="footer-note">© 2026 RevUp</div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "revup_reviewer_portal_v1";
+
+    const DEFAULT_STATE = {
+      loggedIn: true,
+      route: "dashboard",
+      selectedBrand: null,
+      selectedCampaignId: null,
+      orderFilter: "all",
+      user: {
+        name: "Vedant Sahu",
+        role: "Reviewer",
+        email: "vedantsahu037@gmail.com",
+        phone: "7999886983",
+        joined: "08 Dec 2026",
+        status: "Active",
+        password: "revup123",
+        savedUpis: []
+      },
+      profiles: [],
+      orders: [],
+      queries: [],
+      brands: [
+        { id: "curowise", name: "Curowise", count: 1, tag: "CW" },
+        { id: "favria", name: "Favria", count: 6, tag: "Favria" },
+        { id: "apna-alpahar", name: "Apna Alpahar", count: 2, tag: "Apna Alpahar" },
+        { id: "inkitch", name: "InKitch", count: 8, tag: "InKitch" },
+        { id: "wallet-store", name: "The Wallet Store/The X Project", count: 9, tag: "TWS" },
+        { id: "hp-vaahn", name: "HP Vaahn", count: 2, tag: "HP Vaahn" },
+        { id: "stardust", name: "The Stardust Studio", count: 11, tag: "Stardust" },
+        { id: "devpunya", name: "DevPunya", count: 7, tag: "DevPunya" }
+      ],
+      campaigns: [
+        {
+          id: "c1",
+          brandId: "curowise",
+          brandName: "Curowise",
+          title: "Gentle Sleep Capsule - ONLY RATING",
+          desc: "Gentle Sleep Melatonin-Free Capsules | Patented K...",
+          platform: "Amazon",
+          type: "Rating Only",
+          badge: "100% Refund",
+          slotsLeft: 5,
+          leftToday: 1,
+          date: "08 Dec 2026",
+          color: "#6d28d9"
+        },
+        {
+          id: "c2",
+          brandId: "wallet-store",
+          brandName: "The Wallet Store/The X Project",
+          title: "Magnetic Hunter Wallet - MAROON - 4 STA...",
+          desc: "The Wallet Store Hunter Men's Genuine Leath...",
+          platform: "Amazon",
+          type: "Live Review",
+          badge: "100% Refund",
+          slotsLeft: 10,
+          leftToday: 3,
+          date: "08 Dec 2026",
+          color: "#7f1d1d"
+        },
+        {
+          id: "c3",
+          brandId: "wallet-store",
+          brandName: "The Wallet Store/The X Project",
+          title: "Hunter Genuine Leather Wallet - BLUE - LI...",
+          desc: "The Wallet Store Hunter Men's Genuine Leath...",
+          platform: "Amazon",
+          type: "Live Review",
+          badge: "100% Refund",
+          slotsLeft: 9,
+          leftToday: 2,
+          date: "08 Dec 2026",
+          color: "#1e3a8a"
+        },
+        {
+          id: "c4",
+          brandId: "stardust",
+          brandName: "The Stardust Studio",
+          title: "Ganesha Agarbatti - ONLY RATING",
+          desc: "Ganesha Natural Handcrafted Agarbatti Incen...",
+          platform: "Amazon",
+          type: "Rating Only",
+          badge: "₹19 Less",
+          slotsLeft: 4,
+          leftToday: 2,
+          date: "08 Dec 2026",
+          color: "#92400e"
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    const ROUTE_LABELS = {
+      dashboard: "Dashboard",
+      campaigns: "Campaigns",
+      "brand-campaigns": "Campaigns",
+      "campaign-detail": "Campaign Details",
+      "submit-order": "Submit Order",
+      orders: "My Orders",
+      profiles: "My Profiles",
+      queries: "My Queries",
+      profile: "My Profile"
+    };
+
+    function setRoute(route, extra = {}) {
+      state.route = route;
+      Object.assign(state, extra);
+      saveState();
+      closeDrawer();
+      document.getElementById("notifPopover").classList.add("hidden");
+      render();
+    }
+
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("hidden");
+      document.getElementById("sideDrawer").classList.remove("hidden");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("hidden");
+      document.getElementById("sideDrawer").classList.add("hidden");
+    }
+
+    function render() {
+      const loginView = document.getElementById("loginView");
+      const appShell = document.getElementById("appShell");
+
+      if (!state.loggedIn) {
+        loginView.classList.remove("hidden");
+        appShell.classList.add("hidden");
+        return;
+      }
+
+      loginView.classList.add("hidden");
+      appShell.classList.remove("hidden");
+
+      document.getElementById("crumbCurrent").textContent = ROUTE_LABELS[state.route] || "Dashboard";
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        const r = btn.dataset.route;
+        const active =
+          r === state.route ||
+          (r === "campaigns" && ["brand-campaigns", "campaign-detail", "submit-order"].includes(state.route));
+        btn.classList.toggle("active", active);
+      });
+
+      const main = document.getElementById("mainContent");
+      switch (state.route) {
+        case "campaigns":
+          main.innerHTML = renderCampaignsBrands();
+          bindCampaignsBrands();
+          break;
+        case "brand-campaigns":
+          main.innerHTML = renderBrandCampaigns();
+          bindCampaignActions();
+          break;
+        case "campaign-detail":
+          main.innerHTML = renderCampaignDetail();
+          bindCampaignActions();
+          break;
+        case "submit-order":
+          main.innerHTML = renderSubmitOrder();
+          bindSubmitOrderForm();
+          break;
+        case "orders":
+          main.innerHTML = renderOrdersPage();
+          bindOrdersPage();
+          break;
+        case "profiles":
+          main.innerHTML = renderProfilesPage();
+          bindProfilesPage();
+          break;
+        case "queries":
+          main.innerHTML = renderQueriesPage();
+          bindQueriesPage();
+          break;
+        case "profile":
+          main.innerHTML = renderProfilePage();
+          bindProfilePage();
+          break;
+        default:
+          main.innerHTML = renderDashboard();
+          bindDashboard();
+          bindCampaignActions();
+      }
+    }
+
+    function renderCampaignCardHTML(c) {
+      const tagClass = c.type.toLowerCase().includes("rating") ? "tag-rating" : "tag-live";
+      const iconSym = c.type.toLowerCase().includes("rating") ? "★" : "✎";
+      return `
+        <article class="camp-card">
+          <div class="camp-media" style="background: linear-gradient(135deg, ${c.color}, #181a20);">
+            <div style="text-align:center;padding:16px;">
+              <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.8;margin-bottom:6px;">${c.brandName}</div>
+              <div style="font-size:17px;font-weight:800;">${c.title.split(" - ")[0]}</div>
+            </div>
+            <span class="badge-top-right">${c.badge}</span>
+          </div>
+          <div class="camp-body">
+            <div class="brand-line">
+              <div class="brand-mini-logo">${c.brandName.slice(0, 8)}</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;">${c.brandName}</div>
+                <div class="camp-desc" style="margin:0;max-width:250px;">${c.desc}</div>
+              </div>
+            </div>
+            <div class="camp-meta">
+              <span>🛒 ${c.platform}</span>
+              <span class="${tagClass}">${iconSym} ${c.type}</span>
+            </div>
+            <div class="camp-foot">
+              <div class="slots-text">👥 <strong>${c.slotsLeft}</strong> slots left</div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-ghost btn-sm js-detail" data-id="${c.id}">Details</button>
+                <button class="btn btn-primary btn-sm js-apply" data-id="${c.id}">View & Apply ↗</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDashboard() {
+      const orders = state.orders;
+      const totalReimb = orders
+        .filter((o) => o.stage === "Completed")
+        .reduce((s, o) => s + Number(o.amount || 0), 0);
+      const pendingAmt = orders
+        .filter((o) => o.stage === "In Progress")
+        .reduce((s, o) => s + Number(o.amount || 0), 0);
+      const totalOrdered = orders.reduce((s, o) => s + Number(o.amount || 0), 0);
+      const needsAttention = orders.filter((o) => o.stage === "Needs Action").length;
+
+      return `
+        <div class="card hero-card">
+          <h2>Welcome back, ${state.user.name}</h2>
+          <p>Pick a campaign, buy the product, get reimbursed.</p>
+          <button id="dashBrowseBtn" class="btn btn-primary">📢 Browse Campaigns</button>
+        </div>
+
+        <div class="reimb-card">
+          <div class="reimb-top">💵 <span>Total Reimbursement Received</span></div>
+          <div class="reimb-amount">₹${totalReimb}</div>
+          <div class="reimb-sub">All-time, across ${orders.filter((o) => o.stage === "Completed").length} completed reviews</div>
+        </div>
+
+        <div class="stat-row-2">
+          <div class="stat-tile">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-val">${orders.length}</div>
+            <div class="stat-lbl">My Orders</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-icon" style="color:var(--accent);">!</div>
+            <div class="stat-val">${needsAttention}</div>
+            <div class="stat-lbl">Needs Attention</div>
+          </div>
+        </div>
+
+        <div class="stat-banner">
+          <div class="stat-icon" style="color:#60a5fa;">📢</div>
+          <div class="stat-val">${state.campaigns.length}</div>
+          <div class="stat-lbl">Open Campaigns</div>
+        </div>
+
+        <div class="stat-list-row">
+          <div class="stat-box-icon" style="color:#60a5fa;">🛍️</div>
+          <div>
+            <div class="stat-val" style="font-size:20px;">₹${totalOrdered}</div>
+            <div class="stat-lbl">Total Ordered</div>
+          </div>
+        </div>
+
+        <div class="stat-list-row">
+          <div class="stat-box-icon" style="color:var(--teal-text);">💸</div>
+          <div>
+            <div class="stat-val" style="font-size:20px;">₹${totalReimb}</div>
+            <div class="stat-lbl">Total Received</div>
+          </div>
+        </div>
+
+        <div class="stat-list-row">
+          <div class="stat-box-icon" style="color:var(--accent);">⏳</div>
+          <div>
+            <div class="stat-val" style="font-size:20px;">₹${pendingAmt}</div>
+            <div class="stat-lbl">Total Pending</div>
+          </div>
+        </div>
+
+        <div class="stat-list-row">
+          <div class="stat-box-icon" style="color:#c084fc;">🕒</div>
+          <div>
+            <div class="stat-val" style="font-size:20px;">₹0</div>
+            <div class="stat-lbl">Pending Approval</div>
+          </div>
+        </div>
+
+        <div class="stat-list-row">
+          <div class="stat-box-icon" style="color:#f87171;">ⓘ</div>
+          <div>
+            <div class="stat-val" style="font-size:20px;">0</div>
+            <div class="stat-lbl">Total Rejected</div>
+          </div>
+        </div>
+
+        <div class="stat-list-row">
+          <div class="stat-box-icon" style="color:var(--teal-text);">✔</div>
+          <div>
+            <div class="stat-val" style="font-size:20px;">₹0</div>
+            <div class="stat-lbl">Verified, Unpaid</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>🔥 Campaigns For You</h3>
+          <button id="viewAllCampLink" class="link-accent">View all →</button>
+        </div>
+
+        ${state.campaigns.map(renderCampaignCardHTML).join("")}
+
+        <div class="card">
+          <div class="section-head" style="margin-bottom:10px;">
+            <h3>🕒 My Recent Orders</h3>
+            <button id="viewAllOrdersLink" class="link-accent">View All</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>CAMPAIGN</th>
+                <th>BRAND</th>
+                <th>STAGE</th>
+                <th>DATE</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                orders.length === 0
+                  ? `<tr><td colspan="4" class="empty-cell">No orders yet — apply to a campaign above to get started!</td></tr>`
+                  : orders
+                      .slice(0, 5)
+                      .map(
+                        (o) => `
+                        <tr>
+                          <td style="color:var(--text);font-weight:600;">${o.campaignTitle}</td>
+                          <td>${o.brandName}</td>
+                          <td><span class="brand-count-pill">${o.stage}</span></td>
+                          <td>${o.date}</td>
+                        </tr>`
+                      )
+                      .join("")
+              }
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCampaignsBrands() {
+      return `
+        <div class="card">
+          <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:4px;">📋 Select Brand</div>
+          <h2 style="font-size:22px;margin-bottom:4px;">Choose a Brand</h2>
+          <p style="color:var(--text-muted);font-size:13px;">Select a brand to view its open campaigns</p>
+        </div>
+
+        <div class="brand-count-pill" style="align-self:flex-start;">
+          ${state.brands.length} brands available
+        </div>
+
+        <div class="brand-grid">
+          ${state.brands
+            .map(
+              (b) => `
+              <button class="brand-tile js-brand" data-id="${b.id}">
+                <div class="brand-tile-logo">${b.tag}</div>
+                <div class="brand-tile-name">${b.name}</div>
+                <span class="brand-count-pill">${b.count} ${b.count === 1 ? "campaign" : "campaigns"}</span>
+              </button>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderBrandCampaigns() {
+      const brand = state.brands.find((b) => b.id === state.selectedBrand) || state.brands[0];
+      const list = state.campaigns.filter((c) => c.brandId === brand.id);
+      const cards = list.length ? list : [state.campaigns[0]];
+
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <span class="brand-count-pill">${cards.length} campaigns</span>
+            <button id="backToBrandsBtn" class="btn btn-ghost btn-sm">← Back</button>
+          </div>
+          <h2 style="font-size:22px;">${brand.name}</h2>
+          <p style="color:var(--text-muted);font-size:13px;">Open campaigns available to review</p>
+        </div>
+        ${cards.map(renderCampaignCardHTML).join("")}
+      `;
+    }
+
+    function renderCampaignDetail() {
+      const c = state.campaigns.find((item) => item.id === state.selectedCampaignId) || state.campaigns[0];
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="badge-top-right" style="position:static;">${c.badge}</span>
+            <button id="backFromDetailBtn" class="btn btn-ghost btn-sm">← Back</button>
+          </div>
+          <h2 style="font-size:20px;margin-bottom:4px;">${c.title}</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">${c.brandName} • ${c.platform} • ${c.type}</p>
+
+          <h3 style="font-size:14px;margin-bottom:10px;">HOW IT WORKS - TIMELINE</h3>
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;">Buy the product on ${c.platform} & submit your <span style="color:var(--accent);">order screenshot</span></div>
+              <div style="font-size:12px;color:var(--text-muted);">Right after you place the order</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;">Once delivered, upload your <span style="color:var(--accent);">delivery screenshot</span></div>
+              <div style="font-size:12px;color:var(--text-muted);">Unlocks ~3 days after you place the order</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;">Post your rating & upload the <span style="color:var(--accent);">rating screenshot</span></div>
+              <div style="font-size:12px;color:var(--text-muted);">Unlocks ~5 days after delivery is confirmed</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;">Get your <span style="color:var(--teal-text);">${c.badge}</span></div>
+              <div style="font-size:12px;color:var(--text-muted);">After we verify all your submissions</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin:12px 0;">
+            <span>👥 ${c.slotsLeft} of ${c.slotsLeft} slots left</span>
+            <span>🕒 ${c.leftToday} of 1 today's orders left</span>
+          </div>
+
+          <button id="goSubmitOrderBtn" class="btn btn-primary btn-block" data-id="${c.id}">
+            ✔ I've Bought It — Submit Order
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSubmitOrder() {
+      const c = state.campaigns.find((item) => item.id === state.selectedCampaignId) || state.campaigns[0];
+      const profileOptions = state.profiles
+        .map((p) => `<option value="${p.name}">${p.name}</option>`)
+        .join("");
+
+      return `
+        <div>
+          <button id="backToCampBtn" class="link-accent" style="margin-bottom:8px;display:inline-block;">← Back to campaign</button>
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <div style="font-weight:700;font-size:15px;">${c.title}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${c.brandName} • ${c.platform} • ${c.badge}</div>
+            </div>
+            <span class="badge-top-right" style="position:static;">${c.badge}</span>
+          </div>
+        </div>
+
+        <form id="submitOrderForm" class="card">
+          <h2 style="font-size:18px;margin-bottom:4px;">Submit Your Order</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Fill in your order details. We'll verify and process your reward.</p>
+
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--accent);margin-bottom:10px;">ORDER DETAILS</div>
+
+          ${
+            state.profiles.length
+              ? `<div class="field">
+                   <label for="quickProfilePick">Saved Profile (Optional)</label>
+                   <select id="quickProfilePick">
+                     <option value="">-- Pick saved name --</option>
+                     ${profileOptions}
+                   </select>
+                 </div>`
+              : ""
+          }
+
+          <div class="field">
+            <label for="ordName">Name Used For Ordering *</label>
+            <input id="ordName" class="input" type="text" placeholder="Exact name on the order" required />
+            <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Enter the name exact as it appears on your order.</div>
+          </div>
+
+          <div class="field">
+            <label for="ordId">Order ID *</label>
+            <input id="ordId" class="input" type="text" placeholder="e.g. 405-1234567-8901234" required />
+          </div>
+
+          <div class="field">
+            <label for="ordUpi">UPI ID *</label>
+            <input id="ordUpi" class="input" type="text" placeholder="yourname@upi" value="${state.user.savedUpis[0] || ""}" required />
+            <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">
+              Refund will be sent to this UPI ID after approval. <button type="button" id="saveUpiInline" class="link-accent" style="font-size:11px;">Save a UPI</button> to reuse it next time.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ordPrice">Product Price You Paid (₹) *</label>
+            <input id="ordPrice" class="input" type="number" min="1" placeholder="Exact amount you paid for this" required />
+          </div>
+
+          <div class="field">
+            <label for="ordFile">Order Screenshot *</label>
+            <input id="ordFile" class="input" type="file" accept="image/*" required />
+            <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Screenshot of your order confirmation page • Max 5MB</div>
+          </div>
+
+          <div style="background:var(--bg-surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--accent);margin-bottom:8px;">WHAT HAPPENS NEXT</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;"><strong style="color:var(--text);">1 Place order now</strong> — Submit your order details + order screenshot.</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;"><strong style="color:var(--text);">2 Upload delivery proof</strong> — Opens after ~3 days, once the product is delivered.</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;"><strong style="color:var(--text);">3 Upload review proof</strong> — Opens ~5 days after delivery. Rating + rating screenshot.</div>
+            <div style="background:var(--teal-bg);border:1px solid var(--teal-border);color:var(--teal-text);padding:9px 11px;border-radius:8px;font-size:12px;">
+              ✦ You'll get <strong>${c.badge}</strong> once all steps are completed and approved.
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">➤ Submit Order</button>
+            <button type="button" id="cancelOrderBtn" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderOrdersPage() {
+      const counts = {
+        all: state.orders.length,
+        "Needs Action": state.orders.filter((o) => o.stage === "Needs Action").length,
+        "In Progress": state.orders.filter((o) => o.stage === "In Progress").length,
+        Completed: state.orders.filter((o) => o.stage === "Completed").length,
+        Cancelled: state.orders.filter((o) => o.stage === "Cancelled").length
+      };
+
+      const filtered =
+        state.orderFilter === "all"
+          ? state.orders
+          : state.orders.filter((o) => o.stage === state.orderFilter);
+
+      return `
+        <div class="card">
+          <h2 style="font-size:22px;margin-bottom:4px;">My Orders</h2>
+          <p style="font-size:13px;color:var(--text-muted);">Track each order and complete the next step when it unlocks</p>
+
+          <div class="filter-tabs">
+            ${[
+              ["Needs Action", "ⓘ Needs Action"],
+              ["In Progress", "🕒 In Progress"],
+              ["Completed", "✔ Completed"],
+              ["Cancelled", "⊗ Cancelled"],
+              ["all", "All"]
+            ]
+              .map(
+                ([key, label]) => `
+                <button class="tab-btn ${state.orderFilter === key ? "active" : ""}" data-filter="${key}">
+                  ${label} ${counts[key]}
+                </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          ${
+            filtered.length === 0
+              ? `<div style="text-align:center;padding:28px 12px;color:var(--text-dim);">
+                   <div style="font-size:24px;margin-bottom:8px;">📄</div>
+                   <div style="margin-bottom:10px;">No orders yet. <button id="ordersBrowseLink" class="link-accent">Browse campaigns</button> to get started.</div>
+                 </div>`
+              : filtered
+                  .map(
+                    (o) => `
+                    <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;background:var(--bg-surface-2);">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <strong style="font-size:14px;">${o.campaignTitle}</strong>
+                        <span class="brand-count-pill">${o.stage}</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+                        Order ID: <strong>${o.orderId}</strong> • Paid: <strong>₹${o.amount}</strong> • UPI: ${o.upi}
+                      </div>
+                    </div>`
+                  )
+                  .join("")
+          }
+        </div>
+      `;
+    }
+
+    function renderProfilesPage() {
+      return `
+        <div class="card">
+          <h2 style="font-size:22px;margin-bottom:4px;">My Profiles</h2>
+          <p style="font-size:13px;color:var(--text-muted);">Manage the different names you use when placing orders. Pick a profile at order time to auto-fill the name.</p>
+        </div>
+
+        <form id="addProfileForm" class="card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:12px;">⊕ Add a Profile</div>
+          <div class="field">
+            <label for="profileNameInput">Name Used For Ordering</label>
+            <input id="profileNameInput" class="input" type="text" placeholder="e.g. Rahul Sharma" required />
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Profile</button>
+        </form>
+
+        <div class="card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:10px;">👥 Your Profiles</div>
+          ${
+            state.profiles.length === 0
+              ? `<p style="font-size:13px;color:var(--text-dim);">No profiles yet — add one above.</p>`
+              : state.profiles
+                  .map(
+                    (p, idx) => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--bg-surface-2);">
+                      <span>${p.name}</span>
+                      <button class="btn btn-ghost btn-sm js-del-prof" data-idx="${idx}">Remove</button>
+                    </div>`
+                  )
+                  .join("")
+          }
+        </div>
+      `;
+    }
+
+    function renderQueriesPage() {
+      return `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+          <div>
+            <h2 style="font-size:22px;margin-bottom:4px;">My Queries</h2>
+            <p style="font-size:13px;color:var(--text-muted);">Ask admin about an order or your account — attach a screenshot, photo, or video if it helps.</p>
+          </div>
+          <button id="toggleQueryFormBtn" class="btn btn-primary btn-sm" style="flex-shrink:0;">+ New Query</button>
+        </div>
+
+        <form id="newQueryForm" class="card hidden">
+          <h3 style="font-size:15px;margin-bottom:10px;">Raise a New Query</h3>
+          <div class="field">
+            <label for="querySubject">Order ID / Subject</label>
+            <input id="querySubject" class="input" type="text" placeholder="e.g. Refund pending for Order #405..." required />
+          </div>
+          <div class="field">
+            <label for="queryMessage">Message</label>
+            <textarea id="queryMessage" rows="3" placeholder="Describe your issue clearly..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Query</button>
+        </form>
+
+        <div class="card">
+          ${
+            state.queries.length === 0
+              ? `<div style="text-align:center;padding:24px 10px;color:var(--text-dim);">
+                   <div style="font-size:26px;margin-bottom:6px;">?</div>
+                   <div>No queries yet.</div>
+                 </div>`
+              : state.queries
+                  .map(
+                    (q) => `
+                    <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;background:var(--bg-surface-2);">
+                      <div style="font-weight:700;font-size:14px;">${q.subject}</div>
+                      <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${q.message}</div>
+                      <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">${q.date}</div>
+                    </div>`
+                  )
+                  .join("")
+          }
+        </div>
+      `;
+    }
+
+    function renderProfilePage() {
+      const u = state.user;
+      return `
+        <div class="card">
+          <h2 style="font-size:22px;margin-bottom:4px;">My Profile</h2>
+          <p style="font-size:13px;color:var(--text-muted);">Manage your account details and password</p>
+        </div>
+
+        <div class="card profile-top">
+          <div class="avatar-box">👤</div>
+          <div style="font-size:13px;">
+            <div style="font-size:17px;font-weight:700;margin-bottom:4px;">${u.name}</div>
+            <div style="color:var(--text-muted);margin-bottom:6px;">${u.role}</div>
+            <div style="color:var(--text-muted);">✉ ${u.email}</div>
+            <div style="color:var(--text-muted);">📞 +91 ${u.phone}</div>
+            <div style="color:var(--text-muted);">📅 Joined ${u.joined}</div>
+            <div style="margin-top:4px;">● Status <span class="status-active">${u.status}</span></div>
+          </div>
+        </div>
+
+        <form id="personalInfoForm" class="card">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--accent);margin-bottom:12px;">👤 PERSONAL INFORMATION</div>
+          <div class="field">
+            <label for="profFullName">Full Name</label>
+            <input id="profFullName" class="input" type="text" value="${u.name}" required />
+          </div>
+          <div class="field">
+            <label>Email (Cannot Change)</label>
+            <input class="input" type="email" value="${u.email}" disabled style="opacity:0.7;" />
+          </div>
+          <div class="field">
+            <label for="profPhone">Phone</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="btn btn-ghost" style="cursor:default;">+91</span>
+              <input id="profPhone" class="input" type="text" value="${u.phone}" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        </form>
+
+        <form id="upiForm" class="card">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--accent);margin-bottom:8px;">💳 SAVED UPI IDS</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+            Save the UPI IDs you use for orders — pick from a dropdown instead of typing one every time. Your default is pre-selected automatically.
+          </p>
+          <div style="display:flex;gap:8px;">
+            <input id="newUpiInput" class="input" type="text" placeholder="yourname@bank" />
+            <button type="submit" class="btn btn-primary" style="flex-shrink:0;">+ Add UPI</button>
+          </div>
+          ${
+            u.savedUpis.length
+              ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+                   ${u.savedUpis.map((upi) => `<span class="brand-count-pill">${upi}</span>`).join("")}
+                 </div>`
+              : ""
+          }
+        </form>
+
+        <form id="passwordForm" class="card">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--accent);margin-bottom:12px;">🔒 CHANGE PASSWORD</div>
+          <div class="field">
+            <label for="curPass">Current Password</label>
+            <input id="curPass" class="input" type="password" placeholder="Enter current password" required />
+          </div>
+          <div class="field">
+            <label for="newPass">New Password</label>
+            <input id="newPass" class="input" type="password" minlength="8" placeholder="Min. 8 characters" required />
+          </div>
+          <div class="field">
+            <label for="confPass">Confirm New Password</label>
+            <input id="confPass" class="input" type="password" minlength="8" placeholder="Repeat new password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">🔒 Update Password</button>
+        </form>
+      `;
+    }
+
+    function bindCampaignActions() {
+      document.querySelectorAll(".js-apply").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setRoute("submit-order", { selectedCampaignId: btn.dataset.id });
+        });
+      });
+      document.querySelectorAll(".js-detail").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setRoute("campaign-detail", { selectedCampaignId: btn.dataset.id });
+        });
+      });
+      document.getElementById("backToBrandsBtn")?.addEventListener("click", () => setRoute("campaigns"));
+      document.getElementById("backFromDetailBtn")?.addEventListener("click", () => setRoute("dashboard"));
+      document.getElementById("goSubmitOrderBtn")?.addEventListener("click", (e) => {
+        setRoute("submit-order", { selectedCampaignId: e.currentTarget.dataset.id });
+      });
+    }
+
+    function bindDashboard() {
+      document.getElementById("dashBrowseBtn")?.addEventListener("click", () => setRoute("campaigns"));
+      document.getElementById("viewAllCampLink")?.addEventListener("click", () => setRoute("campaigns"));
+      document.getElementById("viewAllOrdersLink")?.addEventListener("click", () => setRoute("orders"));
+    }
+
+    function bindCampaignsBrands() {
+      document.querySelectorAll(".js-brand").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setRoute("brand-campaigns", { selectedBrand: btn.dataset.id });
+        });
+      });
+    }
+
+    function bindSubmitOrderForm() {
+      const c = state.campaigns.find((item) => item.id === state.selectedCampaignId) || state.campaigns[0];
+      document.getElementById("backToCampBtn")?.addEventListener("click", () => setRoute("campaign-detail"));
+      document.getElementById("cancelOrderBtn")?.addEventListener("click", () => setRoute("dashboard"));
+
+      document.getElementById("quickProfilePick")?.addEventListener("change", (e) => {
+        if (e.target.value) document.getElementById("ordName").value = e.target.value;
+      });
+
+      document.getElementById("saveUpiInline")?.addEventListener("click", () => {
+        const val = document.getElementById("ordUpi").value.trim();
+        if (!val) return showToast("Pehle UPI ID likhein");
+        if (!state.user.savedUpis.includes(val)) {
+          state.user.savedUpis.unshift(val);
+          saveState();
+        }
+        showToast("UPI saved");
+      });
+
+      document.getElementById("submitOrderForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById("ordFile");
+        const file = fileInput.files[0];
+        if (file && file.size > 5 * 1024 * 1024) {
+          return showToast("Screenshot 5MB se chhota hona chahiye");
+        }
+
+        const newOrder = {
+          id: "ORD-" + Date.now().toString().slice(-5),
+          campaignTitle: c.title,
+          brandName: c.brandName,
+          orderName: document.getElementById("ordName").value.trim(),
+          orderId: document.getElementById("ordId").value.trim(),
+          upi: document.getElementById("ordUpi").value.trim(),
+          amount: Number(document.getElementById("ordPrice").value),
+          stage: "In Progress",
+          date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+        };
+
+        state.orders.unshift(newOrder);
+        saveState();
+        showToast("Order submitted!");
+        setRoute("orders");
+      });
+    }
+
+    function bindOrdersPage() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.orderFilter = btn.dataset.filter;
+          saveState();
+          render();
+        });
+      });
+      document.getElementById("ordersBrowseLink")?.addEventListener("click", () => setRoute("campaigns"));
+    }
+
+    function bindProfilesPage() {
+      document.getElementById("addProfileForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("profileNameInput").value.trim();
+        if (!name) return;
+        state.profiles.push({ name });
+        saveState();
+        showToast("Profile added");
+        render();
+      });
+
+      document.querySelectorAll(".js-del-prof").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.profiles.splice(Number(btn.dataset.idx), 1);
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function bindQueriesPage() {
+      document.getElementById("toggleQueryFormBtn")?.addEventListener("click", () => {
+        document.getElementById("newQueryForm").classList.toggle("hidden");
+      });
+
+      document.getElementById("newQueryForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.queries.unshift({
+          subject: document.getElementById("querySubject").value.trim(),
+          message: document.getElementById("queryMessage").value.trim(),
+          date: "Just now"
+        });
+        saveState();
+        showToast("Query sent");
+        render();
+      });
+    }
+
+    function bindProfilePage() {
+      document.getElementById("personalInfoForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.user.name = document.getElementById("profFullName").value.trim() || state.user.name;
+        state.user.phone = document.getElementById("profPhone").value.trim() || state.user.phone;
+        saveState();
+        showToast("Profile updated");
+        render();
+      });
+
+      document.getElementById("upiForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const upi = document.getElementById("newUpiInput").value.trim();
+        if (!upi) return;
+        if (!state.user.savedUpis.includes(upi)) state.user.savedUpis.unshift(upi);
+        saveState();
+        showToast("UPI added");
+        render();
+      });
+
+      document.getElementById("passwordForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cur = document.getElementById("curPass").value;
+        const nw = document.getElementById("newPass").value;
+        const conf = document.getElementById("confPass").value;
+        if (cur !== state.user.password) return showToast("Current password galat hai");
+        if (nw !== conf) return showToast("New password aur confirm match nahi kar rahe");
+        state.user.password = nw;
+        saveState();
+        showToast("Password updated");
+        e.target.reset();
+      });
+    }
+
+    // Global shell listeners
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.loggedIn = true;
+      state.user.email = document.getElementById("loginEmail").value.trim() || state.user.email;
+      saveState();
+      render();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      state.loggedIn = false;
+      saveState();
+      render();
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.getElementById("homeCrumb").addEventListener("click", () => setRoute("dashboard"));
+
+    document.getElementById("notifBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("notifPopover").classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", () => {
+      document.getElementById("notifPopover")?.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => setRoute(btn.dataset.route));
+    });
+
+    render();
+  </script>
+</body>
+</html>
